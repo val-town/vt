@@ -135,7 +135,9 @@ export const configSetCmd = new Command()
         const useGlobal = !local;
         const vtConfig = new VTConfig(vtRoot);
 
-        const config = await vtConfig.loadConfig();
+        const config = useGlobal
+          ? await vtConfig.loadGlobalConfig()
+          : await vtConfig.loadLocalConfig();
 
         const updatedConfig = value === ""
           ? removeNestedProperty(config, key)
