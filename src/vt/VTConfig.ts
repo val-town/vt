@@ -115,6 +115,36 @@ export default class VTConfig {
   }
 
   /**
+   * Loads only a single configuration file without merging.
+   */
+  async #loadSingleConfigFile(
+    configPath: string,
+  ): Promise<Record<string, unknown>> {
+    if (!await exists(configPath)) return {};
+    try {
+      const data = await Deno.readTextFile(configPath);
+      const yamlData = parseYaml(data);
+      if (!yamlData || typeof yamlData !== "object") return {};
+      return VTConfigDeepPartial.parse(yamlData) as Record<string, unknown>;
+    } catch (e) {
+      if (e instanceof Deno.errors.NotFound) return {};
+      else if (e instanceof Error) {
+        throw new Error(
+          `Failed to load config from ${configPath}: ${e.message}`,
+        );
+      } else throw e;
+    }
+  }
+
+  public async loadLocalConfig(): Promise<Record<string, unknown>> {
+    return await this.#loadSingleConfigFile(this.getLocalConfigPath());
+  }
+
+  public async loadGlobalConfig(): Promise<Record<string, unknown>> {
+    return await this.#loadSingleConfigFile(this.getGlobalConfigPath());
+  }
+
+  /**
    * Saves configuration to the local configuration file.
    *
    * @param config The configuration to save.
