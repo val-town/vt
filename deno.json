@@ -36,7 +36,7 @@
     "openid-client": "npm:openid-client@^6.8.1",
     "xdg-portable": "jsr:@404wolf/xdg-portable@^0.1.0",
     "highlight.js": "npm:highlight.js@^11.11.1",
-    "strip-ansi": "npm:strip-ansi@^7.1.2",
+    "strip-ansi": "npm:strip-ansi@^8.0.0",
     "word-wrap": "npm:word-wrap@^1.2.5",
     "zod-validation-error": "npm:zod-validation-error@^4.0.2",
     "emphasize": "npm:emphasize@^7.0.0",
